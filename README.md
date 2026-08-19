@@ -1,4 +1,4 @@
-# News Aggregator
+# NNNews aggregator
 
 A news aggregator web application that collects, filters, and displays articles from
 multiple news sources in a single clean feed.
