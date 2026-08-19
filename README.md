@@ -1,5 +1,7 @@
 # NNNews aggregator
 
+**Live demo: <https://nnews-project.vercel.app/>**
+
 A news aggregator web application that collects, filters, and displays articles from
 multiple news sources in a single clean feed.
 
@@ -98,6 +100,7 @@ HOST_PORT=3001 docker compose up --build
 
 ### 4. Access Application
 
+- Deployed: <https://nnews-project.vercel.app/>
 - App: <http://localhost:3000>
 - Articles API: <http://localhost:3000/api/articles>
 - Filter vocabulary: <http://localhost:3000/api/meta>
@@ -203,6 +206,6 @@ people are using the app.
 - **Article text is not available.** All three APIs return summaries only, so detail
   pages present the summary and link out to the source.
 - **Preferences are per-device** (`localStorage`). There is no account system in scope.
-- **NewsAPI's free plan** blocks browser requests and only allows `localhost` origins.
-  Server-side fetching sidesteps the browser restriction, but a deployed domain still
-  needs a paid plan.
+- **NewsAPI's free plan blocks *browser* requests** (CORS is limited to `localhost`).
+  Because every call is made server-side with no `Origin` header, this does not apply —
+  verified working on the deployed Vercel domain.
